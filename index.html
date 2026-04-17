@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NuFinance - Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="greeting">
+                    <span>Olá, Usuário</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="clearDataBtn" title="Limpar tudo"><i class="fas fa-trash-alt"></i></button>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <main id="dashboard">
+            <section class="balance-card">
+                <div class="card-header">
+                    <span>Saldo total</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="balance-amount">
+                    <span id="totalBalance">R$ 0,00</span>
+                </div>
+            </section>
+
+            <div class="summary-cards">
+                <div class="summary-card income">
+                    <div class="summary-icon"><i class="fas fa-arrow-up"></i></div>
+                    <div class="summary-details">
+                        <span>Entradas</span>
+                        <p id="totalIncome">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="summary-card expense">
+                    <div class="summary-icon"><i class="fas fa-arrow-down"></i></div>
+                    <div class="summary-details">
+                        <span>Saídas</span>
+                        <p id="totalExpense">R$ 0,00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Limite de Gastos -->
+            <section class="limit-section">
+                <div class="section-header">
+                    <h3>Planejamento Mensal</h3>
+                    <button id="editLimitBtn"><i class="fas fa-edit"></i></button>
+                </div>
+                <div class="limit-card">
+                    <div class="limit-info">
+                        <span>Limite de gastos</span>
+                        <span id="limitText">R$ 0,00</span>
+                    </div>
+                    <div class="progress-container">
+                        <div id="limitProgressBar" class="progress-bar"></div>
+                    </div>
+                    <div class="limit-status">
+                        <span id="limitUsage">0% utilizado</span>
+                        <span id="limitRemaining">Restam R$ 0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráficos -->
+            <section class="charts-section">
+                <h3>Resumo por Categoria</h3>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Transações Recentes -->
+            <section class="transactions-section">
+                <div class="section-header">
+                    <h3>Transações</h3>
+                    <div class="filters">
+                        <select id="monthFilter">
+                            <!-- Preenchido via JS -->
+                        </select>
+                    </div>
+                </div>
+                <div id="transactionsList" class="transactions-list">
+                    <!-- Preenchido via JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button id="fabAdd" class="fab">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <!-- Modal para Transação -->
+        <div id="transactionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Nova Transação</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <form id="transactionForm">
+                    <input type="hidden" id="transactionId">
+                    <div class="form-group">
+                        <label for="description">Descrição</label>
+                        <input type="text" id="description" required placeholder="Ex: Aluguel, Supermercado">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Valor (R$)</label>
+                        <input type="number" id="amount" step="0.01" required placeholder="0,00">
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Tipo</label>
+                        <select id="type" required>
+                            <option value="expense">Saída</option>
+                            <option value="income">Entrada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Categoria</label>
+                        <div class="category-input-group">
+                            <select id="category" required>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Moradia">Moradia</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Educação">Educação</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                            <button type="button" id="addNewCategoryBtn" title="Nova Categoria">+</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Data</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="isRecurring">
+                        <label for="isRecurring">Conta fixa (mensal)</label>
+                    </div>
+                    <button type="submit" class="btn-save">Salvar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal para Limite -->
+        <div id="limitModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Definir Limite Mensal</h2>
+                    <span class="close-modal-limit">&times;</span>
+                </div>
+                <form id="limitForm">
+                    <div class="form-group">
+                        <label for="monthlyLimit">Limite de Gastos (R$)</label>
+                        <input type="number" id="monthlyLimit" step="0.01" required placeholder="Ex: 2000,00">
+                    </div>
+                    <button type="submit" class="btn-save">Definir Limite</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal para Nova Categoria -->
+        <div id="categoryModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Nova Categoria</h2>
+                    <span class="close-modal-category">&times;</span>
+                </div>
+                <form id="categoryForm">
+                    <div class="form-group">
+                        <label for="newCategoryName">Nome da Categoria</label>
+                        <input type="text" id="newCategoryName" required placeholder="Ex: Presentes">
+                    </div>
+                    <button type="submit" class="btn-save">Adicionar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script do Chart.js para os gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
