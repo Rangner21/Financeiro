@@ -1,200 +1,387 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NuFinance - Controle Financeiro</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Rota Sirius</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="dark-theme">
-    <div class="app-container">
-        <!-- Header -->
-        <header>
-            <div class="user-info">
-                <div class="avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <div class="greeting">
-                    <span>Olá, Usuário</span>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button id="clearDataBtn" title="Limpar tudo"><i class="fas fa-trash-alt"></i></button>
-            </div>
-        </header>
+<body>
 
-        <!-- Dashboard -->
-        <main id="dashboard">
-            <section class="balance-card">
-                <div class="card-header">
-                    <span>Saldo total</span>
-                    <i class="fas fa-chevron-right"></i>
-                </div>
-                <div class="balance-amount">
-                    <span id="totalBalance">R$ 0,00</span>
-                </div>
-            </section>
-
-            <div class="summary-cards">
-                <div class="summary-card income">
-                    <div class="summary-icon"><i class="fas fa-arrow-up"></i></div>
-                    <div class="summary-details">
-                        <span>Entradas</span>
-                        <p id="totalIncome">R$ 0,00</p>
-                    </div>
-                </div>
-                <div class="summary-card expense">
-                    <div class="summary-icon"><i class="fas fa-arrow-down"></i></div>
-                    <div class="summary-details">
-                        <span>Saídas</span>
-                        <p id="totalExpense">R$ 0,00</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Limite de Gastos -->
-            <section class="limit-section">
-                <div class="section-header">
-                    <h3>Planejamento Mensal</h3>
-                    <button id="editLimitBtn"><i class="fas fa-edit"></i></button>
-                </div>
-                <div class="limit-card">
-                    <div class="limit-info">
-                        <span>Limite de gastos</span>
-                        <span id="limitText">R$ 0,00</span>
-                    </div>
-                    <div class="progress-container">
-                        <div id="limitProgressBar" class="progress-bar"></div>
-                    </div>
-                    <div class="limit-status">
-                        <span id="limitUsage">0% utilizado</span>
-                        <span id="limitRemaining">Restam R$ 0,00</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Gráficos -->
-            <section class="charts-section">
-                <h3>Resumo por Categoria</h3>
-                <div class="chart-container">
-                    <canvas id="categoryChart"></canvas>
-                </div>
-            </section>
-
-            <!-- Transações Recentes -->
-            <section class="transactions-section">
-                <div class="section-header">
-                    <h3>Transações</h3>
-                    <div class="filters">
-                        <select id="monthFilter">
-                            <!-- Preenchido via JS -->
-                        </select>
-                    </div>
-                </div>
-                <div id="transactionsList" class="transactions-list">
-                    <!-- Preenchido via JS -->
-                </div>
-            </section>
-        </main>
-
-        <!-- Floating Action Button -->
-        <button id="fabAdd" class="fab">
-            <i class="fas fa-plus"></i>
-        </button>
-
-        <!-- Modal para Transação -->
-        <div id="transactionModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 id="modalTitle">Nova Transação</h2>
-                    <span class="close-modal">&times;</span>
-                </div>
-                <form id="transactionForm">
-                    <input type="hidden" id="transactionId">
-                    <div class="form-group">
-                        <label for="description">Descrição</label>
-                        <input type="text" id="description" required placeholder="Ex: Aluguel, Supermercado">
-                    </div>
-                    <div class="form-group">
-                        <label for="amount">Valor (R$)</label>
-                        <input type="number" id="amount" step="0.01" required placeholder="0,00">
-                    </div>
-                    <div class="form-group">
-                        <label for="type">Tipo</label>
-                        <select id="type" required>
-                            <option value="expense">Saída</option>
-                            <option value="income">Entrada</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="category">Categoria</label>
-                        <div class="category-input-group">
-                            <select id="category" required>
-                                <option value="Alimentação">Alimentação</option>
-                                <option value="Transporte">Transporte</option>
-                                <option value="Lazer">Lazer</option>
-                                <option value="Moradia">Moradia</option>
-                                <option value="Saúde">Saúde</option>
-                                <option value="Educação">Educação</option>
-                                <option value="Outros">Outros</option>
-                            </select>
-                            <button type="button" id="addNewCategoryBtn" title="Nova Categoria">+</button>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="date">Data</label>
-                        <input type="date" id="date" required>
-                    </div>
-                    <div class="form-check">
-                        <input type="checkbox" id="isRecurring">
-                        <label for="isRecurring">Conta fixa (mensal)</label>
-                    </div>
-                    <button type="submit" class="btn-save">Salvar</button>
-                </form>
-            </div>
+<!-- TELA DE LOGIN -->
+<div id="login-screen" class="login-overlay">
+    <div class="login-box">
+        <div class="login-header">
+            <div class="logo">🚛 Rota Sirius</div>
+            <p>Acesse o sistema de roteirização</p>
         </div>
-
-        <!-- Modal para Limite -->
-        <div id="limitModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Definir Limite Mensal</h2>
-                    <span class="close-modal-limit">&times;</span>
-                </div>
-                <form id="limitForm">
-                    <div class="form-group">
-                        <label for="monthlyLimit">Limite de Gastos (R$)</label>
-                        <input type="number" id="monthlyLimit" step="0.01" required placeholder="Ex: 2000,00">
-                    </div>
-                    <button type="submit" class="btn-save">Definir Limite</button>
-                </form>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" placeholder="nome.sobrenome@empresa.com" required autocomplete="username">
             </div>
-        </div>
-
-        <!-- Modal para Nova Categoria -->
-        <div id="categoryModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Nova Categoria</h2>
-                    <span class="close-modal-category">&times;</span>
-                </div>
-                <form id="categoryForm">
-                    <div class="form-group">
-                        <label for="newCategoryName">Nome da Categoria</label>
-                        <input type="text" id="newCategoryName" required placeholder="Ex: Presentes">
-                    </div>
-                    <button type="submit" class="btn-save">Adicionar</button>
-                </form>
+            <div class="form-group" style="margin-top: 10px;">
+                <label for="login-password">Senha</label>
+                <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
             </div>
+            <p id="login-error" class="hidden"></p>
+            <button type="submit" class="btn btn-login">Entrar</button>
+        </form>
+    </div>
+</div>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">🚛 Rota Sirius</div>
+
+    <button class="btn" id="open-nf-modal-btn">+ Nova NF</button>
+
+    <input type="text" placeholder="Buscar NF ou destino..." class="search">
+
+    <div class="filters">
+
+  <button onclick="trocarFiltro('todos')">
+    Todos <span id="count-todos">0</span>
+  </button>
+
+  <button onclick="trocarFiltro('transporte')">
+    Transporte <span id="count-transporte">0</span>
+  </button>
+
+  <button onclick="trocarFiltro('retira')">
+    Retira <span id="count-retira">0</span>
+  </button>
+
+</div>
+
+
+    <div class="nf-list"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Visão Principal (Dashboard) -->
+    <div id="dashboard-view">
+      <div class="topbar">
+        <h2>Roteirização</h2>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <button class="btn btn-outline" id="open-control-panel-btn">⚙ Painel de Controle</button>
+ <button class="btn btn-outline" id="open-programacao-btn">📅 Programação</button>
+          <button class="btn btn-outline" id="open-history-btn">⏱ Histórico</button>
+          <button class="btn" id="open-rota-modal-btn">+ Nova Rota</button>
+          <div id="user-display-dashboard" class="user-display"></div>
         </div>
+      </div>
+      <div class="rotas"></div>
     </div>
 
-    <!-- Script do Chart.js para os gráficos -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
+    <!-- Visão do Painel de Controle -->
+    <div id="control-panel-view" class="hidden">
+      <div class="topbar">
+        <h2>Painel de Controle</h2>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <button class="btn btn-outline" id="back-to-dashboard-btn">← Voltar</button>
+          <div id="user-display-panel" class="user-display"></div>
+        </div>
+      </div>
+      
+      <div class="panel-grid">
+        <!-- Coluna da Esquerda: Usuários -->
+        <div class="panel-container">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0;">Gerenciamento de Usuários</h3>
+            <button class="btn" id="add-user-btn" style="margin: 0;">+ Adicionar Usuário</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Cargo</th>
+                <th>E-mail</th>
+                <th>Permissão</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+            <!-- Usuários carregados via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Coluna da Direita: KAM -->
+        <div class="panel-container">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0;">KAM</h3>
+            <button class="btn" id="add-kam-btn" style="margin: 0;">+ Adicionar KAM</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nome do KAM</th>
+                <th style="width: 100px; text-align: center;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="kams-table-body">
+              <!-- KAMs carregados via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visão de Programação -->
+    <div id="programacao-view" class="hidden">
+      <div class="topbar">
+        <h2>Programação</h2>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <button class="btn btn-outline" id="open-control-panel-from-prog-btn">⚙ Painel de Controle</button>
+          <button class="btn btn-outline" id="back-to-dashboard-from-programacao-btn">🚛 Roteirização</button>
+          <button class="btn btn-outline" id="open-programacao-history-btn">⏱ Histórico</button>
+          <button class="btn" id="open-rota-modal-from-prog-btn">+ Nova Rota</button>
+          <div id="user-display-programacao" class="user-display"></div>
+        </div>
+      </div>
+      <div id="programacao-dinamica-container" style="display: flex; flex-direction: column; gap: 24px;">
+        <!-- Conteúdo gerado automaticamente aparecerá aqui -->
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Modal para Nova NF -->
+<div id="create-nf-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 500px;">
+        <h3 id="nf-modal-title">Adicionar Nova NF</h3>
+        <span class="close-button">&times;</span>
+        <form id="create-nf-form">
+            <input type="hidden" id="nf-id-hidden">
+            
+            <label for="nf-numero">Número da NF:</label>
+            <input type="text" id="nf-numero" required>
+
+            <label>Tipo de operação:</label>
+            <div class="nf-tipo-toggle">
+                <button type="button" id="btn-transporte" class="btn-toggle active">Transporte</button>
+                <button type="button" id="btn-retira" class="btn-toggle">Retira</button>
+                <input type="hidden" id="nf-tipo" value="transporte">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nf-destino">Destino:</label>
+                    <input type="text" id="nf-destino" required>
+                </div>
+                <div class="form-group" style="flex: 0 0 100px;">
+                    <label for="nf-uf">UF:</label>
+                    <select id="nf-uf" required>
+                        <option value="" disabled selected>UF</option>
+                        <option value="AC">AC</option><option value="AL">AL</option>
+                        <option value="AP">AP</option><option value="AM">AM</option>
+                        <option value="BA">BA</option><option value="CE">CE</option>
+                        <option value="DF">DF</option><option value="ES">ES</option>
+                        <option value="GO">GO</option><option value="MA">MA</option>
+                        <option value="MT">MT</option><option value="MS">MS</option>
+                        <option value="MG">MG</option><option value="PA">PA</option>
+                        <option value="PB">PB</option><option value="PR">PR</option>
+                        <option value="PE">PE</option><option value="PI">PI</option>
+                        <option value="RJ">RJ</option><option value="RN">RN</option>
+                        <option value="RS">RS</option><option value="RO">RO</option>
+                        <option value="RR">RR</option><option value="SC">SC</option>
+                        <option value="SP">SP</option><option value="SE">SE</option>
+                        <option value="TO">TO</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="nf-valor">Valor de Frete:</label>
+            <input type="number" id="nf-valor" step="0.01" required>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nf-quantidade">Quantidade:</label>
+                    <input type="number" id="nf-quantidade" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label for="nf-marca">Marca:</label>
+                    <input type="text" id="nf-marca" placeholder="Marca">
+                </div>
+                <div class="form-group">
+                    <label for="nf-potencia">Potência:</label>
+                    <input type="text" id="nf-potencia" placeholder="Ex: 650W">
+                </div>
+            </div>
+
+            <label for="nf-kam">KAM (Responsável):</label>
+            <select id="nf-kam">
+                <option value="" disabled selected>Carregando KAMs...</option>
+            </select>
+
+            <label for="nf-obs">Observação:</label>
+            <textarea id="nf-obs" placeholder="Observações adicionais..." style="width: 100%; padding: 10px; border: 1px solid #1e293b; background: #0f172a; color: #e2e8f0; border-radius: 5px; outline: none; resize: vertical; min-height: 60px;"></textarea>
+
+            <button type="submit" class="btn">Salvar NF</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal para Nova Rota -->
+<div id="create-rota-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="rota-modal-title">Adicionar Nova Rota</h3>
+        <span class="close-button">&times;</span>
+        <form id="create-rota-form">
+            <input type="hidden" id="rota-id-hidden">
+            <label for="rota-nome">Nome da rota (ex: Recife):</label>
+            <input type="text" id="rota-nome" placeholder="Ex: Recife" required>
+            
+            <label for="rota-data">Data da rota:</label>
+            <input type="date" id="rota-data" required>
+            
+            <button type="submit" class="btn">Salvar Rota</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Genérico de Confirmação e Aviso -->
+<div id="generic-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="generic-modal-title">Aviso</h3>
+        <span class="close-button">&times;</span>
+        <p id="generic-modal-message" style="text-align: center; margin-bottom: 20px; color: var(--text-main); line-height: 1.5;"></p>
+        <div class="form-row">
+            <button id="generic-modal-cancel" class="btn-toggle">Cancelar</button>
+            <button id="generic-modal-ok" class="btn" style="margin-top: 0;">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Gerenciamento de KAM -->
+<div id="create-kam-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="kam-modal-title">Adicionar Novo KAM</h3>
+        <span class="close-button">&times;</span>
+        <form id="create-kam-form">
+            <input type="hidden" id="kam-id-hidden">
+            <label for="kam-nome">Nome do KAM:</label>
+            <input type="text" id="kam-nome" placeholder="Ex: João Silva" required>
+            <button type="submit" class="btn">Salvar KAM</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal para Alterar Senha -->
+<div id="change-password-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3>Alterar Senha</h3>
+        <span class="close-button">&times;</span>
+        <form id="change-password-form">
+            <label for="current-password">Senha Atual:</label>
+            <input type="password" id="current-password" required>
+            
+            <label for="new-password">Nova Senha:</label>
+            <input type="password" id="new-password" required minlength="6">
+            
+            <label for="confirm-password">Confirmar Nova Senha:</label>
+            <input type="password" id="confirm-password" required minlength="6">
+            
+            <button type="submit" class="btn">Atualizar Senha</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal para Novo Usuário -->
+<div id="create-user-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="user-modal-title">Adicionar Novo Usuário</h3>
+        <span class="close-button">&times;</span>
+        <form id="create-user-form">
+            <input type="hidden" id="user-id-hidden">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="user-nome">Nome:</label>
+                    <input type="text" id="user-nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-sobrenome">Sobrenome:</label>
+                    <input type="text" id="user-sobrenome" required>
+                </div>
+            </div>
+            <label for="user-email">E-mail:</label>
+            <input type="email" id="user-email" required>
+            
+            <label for="user-password">Senha:</label>
+            <input type="password" id="user-password" required>
+
+            <div class="form-row" style="margin-top: 10px;">
+                <div class="form-group">
+                    <label for="user-cargo">Cargo:</label>
+                    <input type="text" id="user-cargo" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-permissao">Permissão:</label>
+                    <select id="user-permissao" required>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Operador" selected>Operador</option>
+                        <option value="Visualizador">Visualizador</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn">Salvar Usuário</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal para Agendamento de Rota -->
+<div id="schedule-rota-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3>Agendar Rota</h3>
+        <span class="close-button">&times;</span>
+        <form id="schedule-rota-form">
+            <label for="schedule-rota-select">Selecionar Rota Ativa:</label>
+            <select id="schedule-rota-select" required>
+                <option value="" disabled selected>Selecione uma rota...</option>
+            </select>
+            <label for="schedule-date">Data da Saída:</label>
+            <input type="date" id="schedule-date" required>
+            <label for="schedule-vehicle">Veículo / Motorista:</label>
+            <input type="text" id="schedule-vehicle" placeholder="Ex: Caminhão 01 - João" required>
+            <button type="submit" class="btn">Confirmar Agendamento</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal de Histórico -->
+<div id="history-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 600px;">
+        <h3>Histórico de Rotas Finalizadas</h3>
+        <span class="close-button">&times;</span>
+        
+        <div id="history-container" class="history-list">
+            <!-- Itens do histórico aparecerão aqui -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Histórico da Programação -->
+<div id="programacao-history-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 800px; width: 95%;">
+        <h3>Histórico da Programação</h3>
+        <span class="close-button">&times;</span>
+        <div id="programacao-history-container" style="max-height: 70vh; overflow-y: auto; padding-right: 10px;">
+            <!-- Conteúdo agrupado por data aparecerá aqui -->
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+
 </body>
 </html>
